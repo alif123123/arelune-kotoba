@@ -114,7 +114,8 @@
         <a href="#beranda" class="hover:text-forest transition">Beranda</a>
         <a href="#program" class="hover:text-forest transition">Program N5 &amp; SSW</a>
         <a href="#jadwal" class="hover:text-forest transition">Jadwal Kelas</a>
-        <a href="#placement" class="hover:text-forest transition">Tes Penempatan</a>
+        <a href="#placement" onclick="switchTestMode('N5')" class="hover:text-forest transition">Tes Penempatan</a>
+        <a href="#placement" onclick="switchTestMode('N3')" class="bg-gold-pale text-forest-dark px-2.5 py-1 rounded-lg border border-forest hover:bg-gold transition">🔥 Simulasi JLPT N3</a>
         <a href="#portal-siswa" class="hover:text-forest transition">Portal Belajar &amp; Tugas</a>
       </nav>
 
@@ -147,8 +148,11 @@
           <a href="#pendaftaran" class="bg-forest text-white font-extrabold px-6 py-3.5 rounded-xl border-2 border-forest-dark shadow-[0_4px_0_#1E3F29] hover:translate-y-0.5 transition">
             🚀 Daftar Kelas Sekarang
           </a>
-          <a href="#placement" class="bg-gold text-forest-dark font-extrabold px-6 py-3.5 rounded-xl border-2 border-forest shadow-[0_4px_0_#2D5A3C] hover:translate-y-0.5 transition">
-            🎯 Tes Penempatan Gratis
+          <a href="#placement" onclick="switchTestMode('N5')" class="bg-gold text-forest-dark font-extrabold px-6 py-3.5 rounded-xl border-2 border-forest shadow-[0_4px_0_#2D5A3C] hover:translate-y-0.5 transition">
+            🎯 Tes Penempatan N5/A2
+          </a>
+          <a href="#placement" onclick="switchTestMode('N3')" class="bg-forest-pale text-forest-dark font-extrabold px-6 py-3.5 rounded-xl border-2 border-forest shadow-[0_4px_0_#2D5A3C] hover:bg-gold-pale hover:translate-y-0.5 transition">
+            🔥 Simulasi Soal JLPT N3
           </a>
           <a href="#portal-siswa" class="bg-white text-forest font-extrabold px-5 py-3.5 rounded-xl border-2 border-forest hover:bg-forest-pale transition">
             📚 Buka Portal Tugas
@@ -1291,7 +1295,13 @@
     // INIT
     updateApiBanner();
     renderSchedules();
-    renderPlacementQuiz();
+    const urlParams = new URLSearchParams(window.location.search);
+    if (window.location.hash.toLowerCase() === "#n3" || urlParams.get("test") === "n3") {
+      switchTestMode("N3");
+      setTimeout(() => document.getElementById("placement").scrollIntoView({ behavior: "smooth" }), 200);
+    } else {
+      renderPlacementQuiz();
+    }
     renderModules();
     selectModule(0);
     renderStudentHistory();
