@@ -348,38 +348,63 @@
     </div>
   </section>
 
-  <!-- TES PENEMPATAN (PLACEMENT TEST) INTERAKTIF -->
+  <!-- TES PENEMPATAN & SIMULASI JLPT N3 (INTERAKTIF + GOOGLE FORM) -->
   <section id="placement" class="py-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
     <div class="arelune-card p-6 sm:p-8">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-forest/15 pb-4 mb-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-forest/15 pb-4 mb-5">
         <div>
-          <span class="bg-gold-pale text-forest-dark border border-forest text-xs font-extrabold px-3 py-1 rounded-full">DIAGNOSTIK LEVEL GRATIS</span>
-          <h2 class="text-2xl font-extrabold text-forest-dark mt-2">Tes Penempatan (<span class="font-jp">レベルチェックテスト</span>)</h2>
-          <p class="text-xs sm:text-sm text-gray-600 mt-1">Kerjakan 8 soal singkat berikut untuk mengetahui apakah kamu lebih cocok mulai dari <strong>Reguler N5</strong> atau langsung masuk <strong>Persiapan SSW / JFT-Basic A2</strong>.</p>
+          <span class="bg-gold-pale text-forest-dark border border-forest text-xs font-extrabold px-3 py-1 rounded-full">DIAGNOSTIK &amp; EVALUASI LEVEL GRATIS</span>
+          <h2 class="text-2xl font-extrabold text-forest-dark mt-2">Tes Penempatan &amp; Simulasi (<span class="font-jp">レベルチェック・N3模擬試験</span>)</h2>
+          <p class="text-xs sm:text-sm text-gray-600 mt-1">Pilih paket tes di bawah ini (bisa dikerjakan langsung di web atau melalui <strong>Google Form</strong> resmi Arelune Kotoba).</p>
         </div>
-        <div class="bg-forest-pale border border-forest rounded-xl px-4 py-2 text-center">
-          <div class="text-xs font-bold text-forest">Estimasi Waktu</div>
-          <div class="font-extrabold text-forest-dark">± 3 Menit</div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="btnModeN5" onclick="switchTestMode('N5')" class="tab-active text-xs font-extrabold px-3.5 py-2 rounded-xl border border-forest">
+            🌱 Tes N5 &amp; JFT-A2
+          </button>
+          <button type="button" id="btnModeN3" onclick="switchTestMode('N3')" class="bg-white text-forest text-xs font-extrabold px-3.5 py-2 rounded-xl border border-forest">
+            🔥 Simulasi Setara JLPT N3
+          </button>
+          <button type="button" id="btnModeGform" onclick="switchTestMode('GFORM')" class="bg-gold-pale text-forest-dark text-xs font-extrabold px-3.5 py-2 rounded-xl border border-forest">
+            📋 Buka Google Form
+          </button>
         </div>
       </div>
 
-      <div id="placementQuizContainer" class="space-y-5"></div>
+      <!-- Mode Web Interaktif (N5/JFT-A2 atau JLPT N3) -->
+      <div id="webQuizWrapper">
+        <div id="placementQuizContainer" class="space-y-5"></div>
 
-      <div class="mt-6 pt-5 border-t border-forest/20 grid sm:grid-cols-3 gap-3 items-end">
-        <div>
-          <label class="block text-xs font-bold text-forest-dark mb-1">Nama Lengkap Peserta</label>
-          <input id="ptName" type="text" placeholder="Contoh: Budi Santoso" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-forest/40 focus:border-forest outline-none text-sm" />
+        <div class="mt-6 pt-5 border-t border-forest/20 grid sm:grid-cols-3 gap-3 items-end">
+          <div>
+            <label class="block text-xs font-bold text-forest-dark mb-1">Nama Lengkap Peserta</label>
+            <input id="ptName" type="text" placeholder="Contoh: Budi Santoso" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-forest/40 focus:border-forest outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-forest-dark mb-1">Nomor WhatsApp</label>
+            <input id="ptWa" type="tel" placeholder="0812xxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-forest/40 focus:border-forest outline-none text-sm" />
+          </div>
+          <button onclick="gradePlacementTest()" class="bg-forest text-white font-extrabold py-2.5 px-5 rounded-xl border-2 border-forest-dark hover:bg-forest-dark transition text-sm">
+            Lihat Skor &amp; Rekomendasi Level
+          </button>
         </div>
-        <div>
-          <label class="block text-xs font-bold text-forest-dark mb-1">Nomor WhatsApp</label>
-          <input id="ptWa" type="tel" placeholder="0812xxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-forest/40 focus:border-forest outline-none text-sm" />
-        </div>
-        <button onclick="gradePlacementTest()" class="bg-forest text-white font-extrabold py-2.5 px-5 rounded-xl border-2 border-forest-dark hover:bg-forest-dark transition text-sm">
-          Lihat Skor &amp; Rekomendasi Level
-        </button>
+
+        <div id="placementResultBox" class="hidden mt-5 p-5 rounded-xl bg-forest-pale border-2 border-forest"></div>
       </div>
 
-      <div id="placementResultBox" class="hidden mt-5 p-5 rounded-xl bg-forest-pale border-2 border-forest"></div>
+      <!-- Mode Google Form Embed & Link -->
+      <div id="gformWrapper" class="hidden space-y-4">
+        <div class="p-4 rounded-xl bg-forest-pale border border-forest flex flex-wrap items-center justify-between gap-3">
+          <div class="text-xs sm:text-sm text-forest-dark">
+            <strong>Google Form Evaluasi Resmi:</strong> Pilih formulir N5/JFT-Basic A2 atau Simulasi JLPT N3 di sebelah kanan.
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="selectGformLevel('N5')" id="btnGfN5" class="bg-forest text-white text-xs font-bold px-3 py-1.5 rounded-lg">Form N5 &amp; JFT-A2</button>
+            <button type="button" onclick="selectGformLevel('N3')" id="btnGfN3" class="bg-gold text-forest-dark border border-forest text-xs font-extrabold px-3 py-1.5 rounded-lg">Form Setara JLPT N3</button>
+            <a id="gformExternalLink" href="#" target="_blank" class="hidden bg-white text-forest border border-forest text-xs font-bold px-3 py-1.5 rounded-lg">Buka Tab Baru ↗</a>
+          </div>
+        </div>
+        <div id="gformEmbedArea" class="rounded-xl border-2 border-forest/30 bg-cream p-4 text-center"></div>
+      </div>
     </div>
   </section>
 
@@ -584,19 +609,30 @@
     </div>
   </section>
 
-  <!-- MODAL KONFIGURASI GOOGLE APPS SCRIPT URL -->
+  <!-- MODAL KONFIGURASI GOOGLE APPS SCRIPT & GOOGLE FORM URL -->
   <div id="apiModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-    <div class="arelune-card max-w-lg w-full p-6 bg-cream">
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="font-extrabold text-lg text-forest-dark">⚙️ Koneksi Google Apps Script</h3>
+    <div class="arelune-card max-w-lg w-full p-6 bg-cream space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-lg text-forest-dark">⚙️ Koneksi Google Apps Script &amp; Google Form</h3>
         <button onclick="closeApiModal()" class="text-gray-500 hover:text-black font-bold text-lg">✕</button>
       </div>
-      <p class="text-xs text-gray-700 leading-relaxed mb-3">
-        Tempelkan <strong>URL Web App Google Apps Script</strong> (berakhiran <code>/exec</code>) yang sudah kamu deploy agar seluruh formulir pendaftaran, tes penempatan, jadwal, dan pengumpulan tugas langsung tersimpan ke Google Sheets.
+      <p class="text-xs text-gray-700 leading-relaxed">
+        Tempelkan <strong>URL Web App Google Apps Script</strong> (<code>/exec</code>) dan <strong>Link Publik Google Form</strong> (N5/JFT-A2 &amp; JLPT N3) agar langsung aktif di website.
       </p>
-      <input id="gasUrlInput" type="url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-forest text-xs mb-4 bg-white" />
-      <div class="flex justify-end gap-2">
-        <button onclick="clearGasUrl()" class="px-4 py-2 rounded-xl border border-gray-400 text-xs font-bold text-gray-700">Reset Simulasi</button>
+      <div>
+        <label class="block text-[11px] font-extrabold text-forest-dark mb-1">1. URL Web App Google Apps Script (/exec)</label>
+        <input id="gasUrlInput" type="url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full px-3 py-2 rounded-xl border-2 border-forest text-xs bg-white" />
+      </div>
+      <div>
+        <label class="block text-[11px] font-extrabold text-forest-dark mb-1">2. Link Publik Google Form N5 &amp; JFT-Basic A2 (Opsional)</label>
+        <input id="gfN5Input" type="url" placeholder="https://docs.google.com/forms/d/e/.../viewform" class="w-full px-3 py-2 rounded-xl border-2 border-forest/60 text-xs bg-white" />
+      </div>
+      <div>
+        <label class="block text-[11px] font-extrabold text-forest-dark mb-1">3. Link Publik Google Form Setara JLPT N3 (Opsional)</label>
+        <input id="gfN3Input" type="url" placeholder="https://docs.google.com/forms/d/e/.../viewform" class="w-full px-3 py-2 rounded-xl border-2 border-forest/60 text-xs bg-white" />
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="clearGasUrl()" class="px-4 py-2 rounded-xl border border-gray-400 text-xs font-bold text-gray-700">Reset</button>
         <button onclick="saveGasUrl()" class="px-5 py-2 rounded-xl bg-forest text-white text-xs font-extrabold hover:bg-forest-dark">Simpan &amp; Sinkronkan</button>
       </div>
     </div>
@@ -620,12 +656,14 @@
     // =========================================================
     // KONFIGURASI & DATA DEFAULT ARELUNE KOTOBA
     // =========================================================
-    // Ganti string kosong di bawah ini dengan URL Web App Google Apps Script milikmu jika ingin permanen di GitHub:
+    // Tempel URL Web App & Link Google Form di sini jika ingin permanen untuk semua pengunjung:
     const DEFAULT_GAS_URL = "";
+    const DEFAULT_GFORM_N5_URL = "";
+    const DEFAULT_GFORM_N3_URL = "";
 
-    function getGasUrl() {
-      return localStorage.getItem("arelune_gas_url") || DEFAULT_GAS_URL;
-    }
+    function getGasUrl() { return localStorage.getItem("arelune_gas_url") || DEFAULT_GAS_URL; }
+    function getGfN5Url() { return localStorage.getItem("arelune_gf_n5") || DEFAULT_GFORM_N5_URL; }
+    function getGfN3Url() { return localStorage.getItem("arelune_gf_n3") || DEFAULT_GFORM_N3_URL; }
 
     function updateApiBanner() {
       const url = getGasUrl();
@@ -633,27 +671,35 @@
       if (url) {
         txt.innerHTML = "Terhubung ke Google Sheets Backend: <span class='underline text-gold'>" + url.slice(0, 48) + "...</span>";
       } else {
-        txt.textContent = "Mode Simulasi Aktif (Data tersimpan lokal & siap dihubungkan ke Google Apps Script)";
+        txt.textContent = "Mode Simulasi Aktif (Data tersimpan lokal & siap dihubungkan ke Google Apps Script / Google Form)";
       }
     }
 
     function openApiModal() {
       document.getElementById("gasUrlInput").value = getGasUrl();
+      document.getElementById("gfN5Input").value = getGfN5Url();
+      document.getElementById("gfN3Input").value = getGfN3Url();
       document.getElementById("apiModal").classList.remove("hidden");
     }
     function closeApiModal() {
       document.getElementById("apiModal").classList.add("hidden");
     }
     function saveGasUrl() {
-      const val = document.getElementById("gasUrlInput").value.trim();
-      localStorage.setItem("arelune_gas_url", val);
+      localStorage.setItem("arelune_gas_url", document.getElementById("gasUrlInput").value.trim());
+      localStorage.setItem("arelune_gf_n5", document.getElementById("gfN5Input").value.trim());
+      localStorage.setItem("arelune_gf_n3", document.getElementById("gfN3Input").value.trim());
       updateApiBanner();
       closeApiModal();
       fetchSchedulesFromBackend();
-      alert("URL Google Apps Script berhasil disimpan!");
+      if (!document.getElementById("gformWrapper").classList.contains("hidden")) {
+        selectGformLevel(activeGformLevel);
+      }
+      alert("Konfigurasi Google Apps Script & Google Form berhasil disimpan!");
     }
     function clearGasUrl() {
       localStorage.removeItem("arelune_gas_url");
+      localStorage.removeItem("arelune_gf_n5");
+      localStorage.removeItem("arelune_gf_n3");
       updateApiBanner();
       closeApiModal();
     }
@@ -715,9 +761,9 @@
     }
 
     // =========================================================
-    // PLACEMENT TEST (8 SOAL DIAGNOSTIK N5 & JFT-BASIC A2)
+    // PLACEMENT TEST (N5 & JFT-A2) + SIMULASI SETARA JLPT N3 + GFORM
     // =========================================================
-    const placementQuestions = [
+    const placementQuestionsN5 = [
       { q: "1. わたし（　）インドネシアの バンドンから 来ました。", opts: ["は", "も", "から", "の"], ans: 0 },
       { q: "2. アディさんは 実習生です。アリさん（　）実習生です。", opts: ["は", "も", "を", "で"], ans: 1 },
       { q: "3. Ungkapan yang tepat saat pamit pulang kerja lebih dulu kepada atasan:", opts: ["さようなら", "お先に失礼します", "いただきます", "はじめまして"], ans: 1 },
@@ -728,9 +774,94 @@
       { q: "8. [Level JFT-Basic A2] 工場の中では ヘルメットを（　）なければなりません。", opts: ["かぶり", "かぶら", "かぶって", "かぶる"], ans: 1 }
     ];
 
+    const placementQuestionsN3 = [
+      { q: "1. [文字・語彙] 会議の 資料を 事前に 確認して おいて ください。（事前）", opts: ["じぜん", "しぜん", "じせん", "しせん"], ans: 0 },
+      { q: "2. [文字・語彙] この 製品は 環境に 優しい 素材を 使用しています。（環境）", opts: ["かんきょう", "けんきょう", "かんきょ", "けんきょ"], ans: 0 },
+      { q: "3. [文字・語彙] 事故の 原因を 詳しく 調査する 必要が ある。（調査）", opts: ["ちょうさ", "じょうさ", "ちょうざ", "しゅうさ"], ans: 0 },
+      { q: "4. [文字・語彙] 彼の 意見には どうしても 賛成 できない。（賛成）", opts: ["さんせい", "はんせい", "かんせい", "ざんせい"], ans: 0 },
+      { q: "5. [語彙] 電車が 遅れた（　）で、大切な 面接に 遅刻して しまった。", opts: ["おかげ", "せい", "ため", "ばかり"], ans: 1 },
+      { q: "6. [語彙] 部長は 今 席を（　）おりますので、戻り次第 お伝えします。", opts: ["はずして", "はなれて", "とめて", "あけて"], ans: 0 },
+      { q: "7. [語彙] 日本での 生活にも（　）慣れて、毎日 楽しく 働いています。", opts: ["すっかり", "うっかり", "はっきり", "ぐっすり"], ans: 0 },
+      { q: "8. [文法] 雨が 降る（　）に、地面が ぬれていないので 降らなかったようだ。", opts: ["おかげ", "くせ", "わり", "はず"], ans: 2 },
+      { q: "9. [文法] 田中さんは 日本人である（　）、日本の 伝統文化に ついて あまり 知らない。", opts: ["おかげで", "くせに", "ために", "ばかりに"], ans: 1 },
+      { q: "10. [文法] インターネットの 普及に（　）、働き方も 大きく 変わってきた。", opts: ["対して", "つれて", "よって", "かぎって"], ans: 1 },
+      { q: "11. [文法] どんなに 忙しくても、朝ごはん（　）は 毎日 食べる ように している。", opts: ["こそ", "さえ", "だけ", "しか"], ans: 2 },
+      { q: "12. [文法] 契約書の 内容を よく 読んだ（　）で、サインを して ください。", opts: ["うえ", "うち", "とおり", "まま"], ans: 0 },
+      { q: "13. [文法] 工場に 入る（　）、必ず 安全帽を かぶらなければ なりません。", opts: ["最中に", "際に", "うちに", "おかげで"], ans: 1 },
+      { q: "14. [文法] あの 店は 値段が 安い（　）、料理の 味も とても いい。", opts: ["うえに", "わりに", "くせに", "せいで"], ans: 0 },
+      { q: "15. [文法] 彼女に 何度 電話を しても 出ない。何か あった（　）。", opts: ["に違いない", "わけがない", "ことはない", "はずがない"], ans: 0 },
+      { q: "16. [文法] 子どもの ころ、よく 近くの 川で 泳いだ（　）。", opts: ["ものだ", "ことだ", "はずだ", "わけだ"], ans: 0 },
+      { q: "17. [文法] 急に 予定が 変更に なった（　）、今日の イベントは 中止と なりました。", opts: ["ため", "おかげで", "くせに", "わりに"], ans: 0 },
+      { q: "18. [会話] 部下：「課長、書類が できました。」 課長：「ありがとう。じゃあ、そこに（　）。」", opts: ["置いておいて", "置いてあって", "置いてしまって", "置いてみて"], ans: 0 },
+      { q: "19. [読解]「来週の 月曜日から 水曜日まで、電気点検の ため エレベーターが 使えなくなります。階段を ご利用ください。」→ 一番 伝えたい ことは 何ですか。", opts: ["月曜日は ビルに 入ることが できない", "点検中は エレベーターの 代わりに 階段を 使って ほしい", "電気点検は 水曜日の 午後から 始まる", "階段の 工事が あるので エレベーターを 使って ほしい"], ans: 1 },
+      { q: "20. [読解]「急に 長い 距離を 歩くと ひざや 腰を 痛める ことが ある。最初は 短い 時間から 始めて、少しずつ 慣らしていく ことが 大切だ。」→ 筆者の 考えは？", opts: ["初日から 長い 距離を 歩く べきだ", "歩くと 必ず ひざを 痛めるので やめた ほうがいい", "無理を せず、短い 時間から 徐々に 歩く 時間を 延ばす べきだ", "週に 一回 たくさん 歩く ほうが いい"], ans: 2 }
+    ];
+
+    let activeTestMode = "N5";
+    let activeGformLevel = "N5";
+
+    function switchTestMode(mode) {
+      activeTestMode = mode;
+      const webWrap = document.getElementById("webQuizWrapper");
+      const gfWrap = document.getElementById("gformWrapper");
+      document.getElementById("placementResultBox").classList.add("hidden");
+
+      ["btnModeN5", "btnModeN3", "btnModeGform"].forEach(id => {
+        const b = document.getElementById(id);
+        b.classList.remove("tab-active");
+        if (id !== "btnModeGform") b.classList.add("bg-white", "text-forest");
+      });
+
+      if (mode === "GFORM") {
+        webWrap.classList.add("hidden");
+        gfWrap.classList.remove("hidden");
+        document.getElementById("btnModeGform").classList.add("tab-active");
+        selectGformLevel(activeGformLevel);
+      } else {
+        gfWrap.classList.add("hidden");
+        webWrap.classList.remove("hidden");
+        const activeBtn = document.getElementById(mode === "N5" ? "btnModeN5" : "btnModeN3");
+        activeBtn.classList.add("tab-active");
+        activeBtn.classList.remove("bg-white", "text-forest");
+        renderPlacementQuiz();
+      }
+    }
+
+    function selectGformLevel(lvl) {
+      activeGformLevel = lvl;
+      const rawUrl = lvl === "N5" ? getGfN5Url() : getGfN3Url();
+      const area = document.getElementById("gformEmbedArea");
+      const extLink = document.getElementById("gformExternalLink");
+
+      if (!rawUrl) {
+        extLink.classList.add("hidden");
+        area.innerHTML = `
+          <div class="py-8 px-4 space-y-3">
+            <div class="font-extrabold text-forest-dark text-base">Link Google Form (${lvl === "N5" ? "Tes N5 & JFT-Basic A2" : "Simulasi Setara JLPT N3"}) Belum Dipasang</div>
+            <p class="text-xs text-gray-600 max-w-md mx-auto">
+              Klik tombol <strong>⚙️ Hubungkan Google Apps Script URL</strong> di bar paling atas halaman ini, lalu tempelkan link publik Google Form yang sudah dibuat dari Apps Script.
+            </p>
+            <button type="button" onclick="openApiModal()" class="bg-forest text-white text-xs font-extrabold px-4 py-2 rounded-xl">
+              ⚙️ Pasang Link Google Form Sekarang
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const embedUrl = rawUrl.includes("embedded=true")
+        ? rawUrl
+        : (rawUrl.includes("?") ? rawUrl + "&embedded=true" : rawUrl + "?embedded=true");
+
+      extLink.href = rawUrl;
+      extLink.classList.remove("hidden");
+      area.innerHTML = `<iframe src="${embedUrl}" width="100%" height="720" frameborder="0" marginheight="0" marginwidth="0">Memuat Google Form...</iframe>`;
+    }
+
     function renderPlacementQuiz() {
+      const list = activeTestMode === "N3" ? placementQuestionsN3 : placementQuestionsN5;
       const container = document.getElementById("placementQuizContainer");
-      container.innerHTML = placementQuestions.map((item, idx) => `
+      container.innerHTML = list.map((item, idx) => `
         <div class="p-4 rounded-xl bg-cream border border-forest/30">
           <div class="font-bold text-forest-dark text-sm mb-2.5">${item.q}</div>
           <div class="grid sm:grid-cols-2 gap-2">
@@ -746,18 +877,24 @@
     }
 
     async function gradePlacementTest() {
+      const list = activeTestMode === "N3" ? placementQuestionsN3 : placementQuestionsN5;
       const nama = document.getElementById("ptName").value.trim() || "Calon Siswa";
       const wa = document.getElementById("ptWa").value.trim() || "-";
       let correct = 0;
-      placementQuestions.forEach((q, idx) => {
+      list.forEach((q, idx) => {
         const chosen = document.querySelector(`input[name="pt_q_${idx}"]:checked`);
         if (chosen && parseInt(chosen.value, 10) === q.ans) correct++;
       });
 
-      const skor = Math.round((correct / placementQuestions.length) * 100);
+      const skor = Math.round((correct / list.length) * 100);
       let rekomendasi = "";
       let saran = "";
-      if (skor >= 75) {
+      if (activeTestMode === "N3") {
+        rekomendasi = skor >= 70 ? "Lulus Simulasi Setara JLPT N3" : "Persiapan JLPT N3 / Penguatan N4";
+        saran = skor >= 70
+          ? "Luar biasa! Kemampuan Kanji, Tata Bahasa N3, dan Dokkai kamu sudah memenuhi standar kelulusan <strong>Setara JLPT N3</strong>."
+          : "Terus latih pola tata bahasa penghubung N3 dan kosakata Kanji kerja agar skor menembus ≥ 70.";
+      } else if (skor >= 75) {
         rekomendasi = "Persiapan SSW & JFT-Basic A2 Intensif";
         saran = "Fondasi N5 kamu sudah sangat baik! Kamu direkomendasikan langsung masuk ke kelas <strong>Persiapan SSW & JFT-Basic A2</strong> untuk fokus simulasi Can-Do & ujian Prometric.";
       } else {
@@ -768,7 +905,7 @@
       const box = document.getElementById("placementResultBox");
       box.classList.remove("hidden");
       box.innerHTML = `
-        <div class="font-extrabold text-lg text-forest-dark">Hasil Evaluasi ${nama}: Skor ${skor} / 100 (${correct} dari ${placementQuestions.length} benar)</div>
+        <div class="font-extrabold text-lg text-forest-dark">Hasil Evaluasi ${nama} (${activeTestMode}): Skor ${skor} / 100 (${correct} dari ${list.length} benar)</div>
         <p class="text-sm text-gray-800 mt-1">${saran}</p>
         <div class="mt-3">
           <button onclick="selectProgramForRegister('${rekomendasi}')" class="bg-forest text-white text-xs font-extrabold px-4 py-2 rounded-lg">
@@ -777,8 +914,7 @@
         </div>
       `;
 
-      // Simpan ke localStorage & Google Apps Script
-      const record = { id: "TST-" + Date.now(), nama, wa, skor, total: 100, rekomendasi };
+      const record = { id: "TST-" + Date.now(), nama, wa, skor, total: 100, rekomendasi: `[${activeTestMode}] ${rekomendasi}` };
       const localTests = JSON.parse(localStorage.getItem("arelune_tests") || "[]");
       localTests.unshift(record);
       localStorage.setItem("arelune_tests", JSON.stringify(localTests));
@@ -787,7 +923,7 @@
       if (url) {
         fetch(url, {
           method: "POST",
-          body: JSON.stringify({ action: "submitPlacement", nama, whatsapp: wa, skor, total: 100, rekomendasi })
+          body: JSON.stringify({ action: "submitPlacement", nama, whatsapp: wa, skor, total: 100, rekomendasi: record.rekomendasi })
         }).catch(() => {});
       }
     }
